@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceNarrate AI | Executive Insights</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="blob-bg"></div>
+    <div class="container">
+        
+        <!-- HOME PAGE -->
+        <div id="home-page">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <h1>FinanceNarrate AI</h1>
+                </div>
+                <p>Executive Financial Insight Engine</p>
+            </header>
+
+            <main>
+                <div class="upload-section glass-panel">
+                    <div class="upload-area" id="drop-zone">
+                        <div class="upload-icon">📁</div>
+                        <h3>Upload Financial Data</h3>
+                        <p>Drag & drop your CSV file here or click to browse</p>
+                        <input type="file" id="file-input" accept=".csv" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('file-input').click()">Select File</button>
+                    </div>
+                </div>
+
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing financial data and generating board-room insights...</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboard-page" class="hidden">
+            <header class="dashboard-header flex-header">
+                <button class="btn-secondary" onclick="goHome()">← Back</button>
+                <h2>Financial Insights Dashboard</h2>
+                <div style="width: 80px;"></div> <!-- Spacer for flex alignment -->
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left Column: Summary & Insights -->
+                <div class="column-left">
+                    <div class="glass-panel summary-panel fade-in">
+                        <h2><span class="icon">✨</span> Executive Summary</h2>
+                        <div id="summary-content" class="content-text"></div>
+                    </div>
+
+                    <div class="glass-panel insights-panel fade-in" style="animation-delay: 0.2s;">
+                        <h2><span class="icon">📊</span> Key Performance Flags</h2>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-title">Trends Detected</span>
+                                <span class="metric-value" id="insight-trends">-</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-title">Anomalies Detected</span>
+                                <span class="metric-value alert" id="insight-anomalies">-</span>
+                            </div>
+                            <div class="metric-card full-width">
+                                <span class="metric-title">Profitability Analysis</span>
+                                <span class="metric-value success" id="insight-profit">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Charts -->
+                <div class="column-right">
+                    <div class="glass-panel chart-panel fade-in" style="animation-delay: 0.4s;">
+                        <h2><span class="icon">📈</span> Revenue, Expenses & Profit</h2>
+                        <div id="main-chart" class="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
