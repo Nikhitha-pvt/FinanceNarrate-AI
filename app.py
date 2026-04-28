@@ -29,7 +29,7 @@ if uploaded_file is not None:
     
     with col1:
         st.header("Executive Summary")
-        st.info(summary)
+        st.markdown(summary, unsafe_allow_html=True)
         
         st.header("Financial Visualizations")
         
