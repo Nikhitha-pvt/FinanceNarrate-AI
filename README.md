@@ -43,7 +43,7 @@ frontend/
    ```
 3. Run the backend server:
    ```bash
-   python app.py
+   python main.py
    ```
 4. Open `frontend/index.html` in your browser
 
